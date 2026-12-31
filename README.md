@@ -22,6 +22,47 @@ Touchscreen firmware for ESP32-S3 N16R8 with an ILI9341 TFT and XPT2046 touch co
 | Display | ILI9341, 2.8 inch |
 | Touch | XPT2046 |
 
+## Hardware Pinout
+
+> ⚠️ **Experimental Configuration**
+>
+> This pinout is currently intended for firmware testing purposes only.
+> It is not the final hardware configuration.
+> GPIO assignments may change in future updates.
+
+### Shared SPI Bus
+
+The ILI9341 display, XPT2046 touchscreen, and SD card share
+the same SPI bus, including MOSI, MISO, and SCK.
+Each device uses a separate Chip Select (CS) pin.
+
+| SPI Signal | ESP32-S3 GPIO |
+|---|---|
+| MOSI | GPIO11 |
+| MISO | GPIO13 |
+| SCK / CLK | GPIO12 |
+
+### Device Connections
+
+| Component | Signal | ESP32-S3 GPIO |
+|---|---|---|
+| ILI9341 | CS | GPIO10 |
+| ILI9341 | DC | GPIO9 |
+| ILI9341 | RESET | GPIO14 |
+| ILI9341 | Backlight | GPIO15 |
+| XPT2046 | CS | GPIO16 |
+| XPT2046 | IRQ | GPIO17 |
+| SD Card | CS | GPIO5 |
+| BOOT Button | BOOT | GPIO0 |
+
+### Notes
+
+- All three SPI devices share the same MOSI, MISO, and SCK pins.
+- Each SPI device has an independent Chip Select pin.
+- All SPI devices must use compatible 3.3V logic.
+- Hardware compatibility has not been fully tested.
+- This pinout is temporary and may change in future firmware releases.
+
 ## Build
 
 Install PlatformIO in VS Code, open the repository root, then run:
