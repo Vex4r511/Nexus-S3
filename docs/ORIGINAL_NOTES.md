@@ -28,6 +28,47 @@ HTTP is not encrypted, and the image-header check is only a basic format check, 
 - LovyanGFX and ArduinoJson v7 (same as the original sketch)
 - Install ESPAsyncWebServer and AsyncTCP in addition to the libraries above; these are required by the integrated live-stream module.
 
+## Hardware Pinout
+
+> ⚠️ **Experimental Configuration**
+>
+> This pinout is currently intended for firmware testing purposes only.
+> It is not the final hardware configuration.
+> GPIO assignments may change in future updates.
+
+### Shared SPI Bus
+
+The ILI9341 display, XPT2046 touchscreen, and SD card share
+the same SPI bus, including MOSI, MISO, and SCK.
+Each device uses a separate Chip Select (CS) pin.
+
+| SPI Signal | ESP32-S3 GPIO |
+|---|---|
+| MOSI | GPIO11 |
+| MISO | GPIO13 |
+| SCK / CLK | GPIO12 |
+
+### Device Connections
+
+| Component | Signal | ESP32-S3 GPIO |
+|---|---|---|
+| ILI9341 | CS | GPIO10 |
+| ILI9341 | DC | GPIO9 |
+| ILI9341 | RESET | GPIO14 |
+| ILI9341 | Backlight | GPIO15 |
+| XPT2046 | CS | GPIO16 |
+| XPT2046 | IRQ | GPIO17 |
+| SD Card | CS | GPIO5 |
+| BOOT Button | BOOT | GPIO0 |
+
+### Notes
+
+- All three SPI devices share the same MOSI, MISO, and SCK pins.
+- Each SPI device has an independent Chip Select pin.
+- All SPI devices must use compatible 3.3V logic.
+- Hardware compatibility has not been fully tested.
+- This pinout is temporary and may change in future firmware releases.
+
 ## Validation status
 
 The new modules have been wired into the app drawer, screen renderer, touch dispatcher, and main loop. The WPS credential-erasure call was removed, Wi-Fi scanning no longer explicitly disconnects the station, and the deauth screen reuses the PWN alert feed without starting its own scan. This bundle has **not** been compiled or hardware-tested in this environment; compile and test it in Arduino IDE before flashing.
