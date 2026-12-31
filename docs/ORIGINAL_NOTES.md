@@ -22,7 +22,7 @@ HTTP is not encrypted, and the image-header check is only a basic format check, 
 
 ## Build environment
 
-- Arduino IDE
+- Platform IO (VS Code)
 - ESP32 Arduino core 4.0.0
 - ESP32-S3 Dev Module, 16 MB flash, OPI PSRAM enabled
 - LovyanGFX and ArduinoJson v7 (same as the original sketch)
